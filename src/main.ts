@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	]
 
 	animation = animate(svgElementPaths, {
-		d: (_: any /** SVGPathElement */, i: number) => ({ to: svgElementPathsToMorph[i] }),
+		d: (_: any /** SVGPathElement */, i = 0) => ({ to: svgElementPathsToMorph[i] }),
 		ease: 'inOutBack(2.4)',
 		duration: 600,
 	})
