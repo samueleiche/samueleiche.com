@@ -2,8 +2,6 @@ import './reset.css'
 import './style.css'
 import { type JSAnimation, animate, createTimeline } from 'animejs'
 
-const isMobile = () => window.matchMedia('(max-width: 767px)').matches
-
 let animation: JSAnimation | undefined = undefined
 
 document.addEventListener('DOMContentLoaded', () => {
