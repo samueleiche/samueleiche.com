@@ -1,8 +1,6 @@
 import './reset.css'
 import './style.css'
-import { type JSAnimation, animate, createDraggable, createSpring, createTimeline } from 'animejs'
-
-const isMobile = () => window.matchMedia('(max-width: 767px)').matches
+import { type JSAnimation, animate, createTimeline } from 'animejs'
 
 let animation: JSAnimation | undefined = undefined
 
@@ -16,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	]
 
 	animation = animate(svgElementPaths, {
-		d: (_: any /** SVGPathElement */, i: number) => ({ to: svgElementPathsToMorph[i] }),
+		d: (_: any /** SVGPathElement */, i = 0) => ({ to: svgElementPathsToMorph[i] }),
 		ease: 'inOutBack(2.4)',
 		duration: 600,
 	})
@@ -29,18 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	timeline
 		.sync(animation)
 		.call(() => animation!.reverse(), 600)
-		.add(
-			svgElement,
-			{
-				width: isMobile() ? '40%' : '15%',
-				top: '0%',
-				translateY: '0%',
-				ease: 'inOutQuart',
-				duration: 600,
-			},
-			1200,
-		)
-		.call(() => onTimelineEnd(), 1800)
+		.call(() => onTimelineEnd(), 1200)
 })
 
 function onTimelineEnd() {
@@ -50,11 +37,6 @@ function onTimelineEnd() {
 
 	pointerDownEvents.forEach((e) => svgElement.addEventListener(e, onPointerDown, false))
 	pointerUpEvents.forEach((e) => window.addEventListener(e, onPointerUp, false))
-
-	createDraggable(svgElement, {
-		container: [0, 0, 0, 0],
-		releaseEase: createSpring({ stiffness: 150 }),
-	})
 }
 
 function onPointerDown(event: Event) {
