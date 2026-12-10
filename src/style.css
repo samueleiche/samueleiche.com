@@ -1,27 +1,154 @@
 :root {
-	--text-color: #1a202c;
+	color-scheme: light;
+
+	--bg: #ffffff;
+	--fg: #000000;
+	--dim: #9a9a9a;
+
+	--seal-size: 96px;
+	--seal-top: 14%;
+	--seal-left: 64%;
+	--gap: 19px;
 }
 
 body {
-	padding: 0 3vh;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-}
-
-.logo {
-	display: block;
-	margin-top: 21px;
-	width: 100%;
-	cursor: pointer;
-	transform: translateZ(0);
-	user-select: none;
+	font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	font-size: 14px;
+	background: var(--bg);
+	color: var(--fg);
 }
 
 h1 {
-	font-size: 12px;
-	margin: 0.4em 0;
+	font: inherit;
+	letter-spacing: -0.04em;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+	outline: none;
+}
+
+/* The line is at the height of the water line and stops on each side of the seal. */
+.horizon {
+	position: absolute;
+	top: calc(var(--seal-top) + var(--seal-size) + (var(--gap) - 1px) / 2);
+	right: 0;
+	left: 0;
+	height: 1px;
+	background: linear-gradient(
+		to right,
+		var(--fg) calc(var(--seal-left) - var(--gap)),
+		transparent 0 calc(var(--seal-left) + var(--seal-size) + var(--gap)),
+		var(--fg) 0
+	);
+}
+
+/* The seal has the same gap to its reflection and to the two ends of the line. */
+.moon {
+	position: absolute;
+	top: var(--seal-top);
+	left: var(--seal-left);
+	display: grid;
+	gap: var(--gap);
+}
+
+.seal,
+.reflection {
+	--seal-ink: var(--bg);
+	display: block;
+	width: var(--seal-size);
+	height: var(--seal-size);
+	color: var(--fg);
+}
+
+.seal {
+	cursor: pointer;
+	user-select: none;
+}
+
+/* The strokes stay hidden until the script starts to draw them, so the finished seal does not flash first. */
+.has-script .seal:not(.is-animated) path {
+	visibility: hidden;
+}
+
+/* The mask cuts the reflection into bands. The bands become thinner and paler away from the water line. */
+.reflection {
+	opacity: 0.4;
+	transform: scaleY(-1);
+	mask-image:
+		linear-gradient(
+			to top,
+			#000 0 27%,
+			transparent 27% 31%,
+			#000 31% 50%,
+			transparent 50% 56%,
+			#000 56% 69%,
+			transparent 69% 79%,
+			#000 79% 87%,
+			transparent 87%
+		),
+		linear-gradient(to top, #000, transparent 105%);
+	mask-composite: intersect;
+}
+
+.text {
+	position: absolute;
+	top: 58%;
+	left: 14%;
+	display: grid;
+	gap: 1.6em;
+	max-width: 30ch;
+}
+
+.stack {
+	display: grid;
+	gap: 1.2em;
+}
+
+.project {
 	font-weight: 700;
-	text-align: right;
-	color: var(--text-color);
+}
+
+.is-soon {
+	color: var(--dim);
+}
+
+.description {
+	display: block;
+	font-weight: 400;
+	color: var(--dim);
+}
+
+.fade {
+	animation: fade 1200ms 1300ms ease both;
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (max-width: 700px) {
+	:root {
+		--seal-top: 12%;
+		--seal-left: 58%;
+	}
+
+	.text {
+		left: 10%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fade {
+		animation: none;
+	}
 }
