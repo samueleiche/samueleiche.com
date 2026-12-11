@@ -2,11 +2,10 @@
 // The paths are the S, the arch and the bar of the A, and the arch and the middle leg of the M.
 const DRAW_DURATIONS = [1100, 450, 250, 500, 300]
 const DRAW_OVERLAP = 120
-
 // Each stroke starts before the previous stroke ends.
-const DRAW_DELAYS = DRAW_DURATIONS.map((_duration, index) =>
-	DRAW_DURATIONS.slice(0, index).reduce((start, duration) => start + duration - DRAW_OVERLAP, 0),
-)
+const DRAW_DELAYS = DRAW_DURATIONS.map((_duration, index) => {
+	return DRAW_DURATIONS.slice(0, index).reduce((start, duration) => start + duration - DRAW_OVERLAP, 0)
+})
 const DRAW_TOTAL = Math.max(...DRAW_DURATIONS.map((duration, index) => DRAW_DELAYS[index] + duration))
 
 const easeInOutQuad = (progress: number) => (progress < 0.5 ? 2 * progress ** 2 : 1 - (2 - 2 * progress) ** 2 / 2)
