@@ -5,9 +5,6 @@
 	--fg: #000000;
 	--dim: #9a9a9a;
 
-	--seal-size: 96px;
-	--seal-top: 14%;
-	--seal-left: 64%;
 	--gap: 19px;
 }
 
@@ -19,6 +16,7 @@ body {
 }
 
 h1 {
+	margin-bottom: 0.4em;
 	font: inherit;
 	letter-spacing: -0.04em;
 }
@@ -35,37 +33,38 @@ a:focus-visible {
 	outline: none;
 }
 
-/* The line is at the height of the water line and stops on each side of the seal. */
-.horizon {
-	position: absolute;
-	top: calc(var(--seal-top) + var(--seal-size) + (var(--gap) - 1px) / 2);
-	right: 0;
-	left: 0;
-	height: 1px;
-	background: linear-gradient(
-		to right,
-		var(--fg) calc(var(--seal-left) - var(--gap)),
-		transparent 0 calc(var(--seal-left) + var(--seal-size) + var(--gap)),
-		var(--fg) 0
-	);
-}
-
 /* The seal has the same gap to its reflection and to the two ends of the line. */
 .moon {
 	position: absolute;
-	top: var(--seal-top);
-	left: var(--seal-left);
+	top: 14%;
+	left: 64%;
 	display: grid;
 	gap: var(--gap);
 }
 
+/* The line is at the height of the water line and stops on each side of the seal. */
+.moon::before,
+.moon::after {
+	content: '';
+	position: absolute;
+	top: calc(50% - 0.5px);
+	width: 100vw;
+	height: 1px;
+	background: var(--fg);
+}
+
+.moon::before {
+	right: calc(100% + var(--gap));
+}
+
+.moon::after {
+	left: calc(100% + var(--gap));
+}
+
 .seal,
 .reflection {
-	--seal-ink: var(--bg);
-	display: block;
-	width: var(--seal-size);
-	height: var(--seal-size);
-	color: var(--fg);
+	width: 96px;
+	height: 96px;
 }
 
 .seal {
@@ -103,13 +102,9 @@ a:focus-visible {
 	top: 58%;
 	left: 14%;
 	display: grid;
-	gap: 1.6em;
-	max-width: 30ch;
-}
-
-.stack {
-	display: grid;
 	gap: 1.2em;
+	max-width: 30ch;
+	animation: fade 1200ms 1300ms ease both;
 }
 
 .project {
@@ -126,10 +121,6 @@ a:focus-visible {
 	color: var(--dim);
 }
 
-.fade {
-	animation: fade 1200ms 1300ms ease both;
-}
-
 @keyframes fade {
 	from {
 		opacity: 0;
@@ -137,9 +128,9 @@ a:focus-visible {
 }
 
 @media (max-width: 700px) {
-	:root {
-		--seal-top: 12%;
-		--seal-left: 58%;
+	.moon {
+		top: 12%;
+		left: 58%;
 	}
 
 	.text {
@@ -148,7 +139,7 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.fade {
+	.text {
 		animation: none;
 	}
 }

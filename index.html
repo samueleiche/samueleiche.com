@@ -41,8 +41,6 @@
 	</head>
 
 	<body>
-		<div class="horizon"></div>
-
 		<div class="moon">
 			<svg viewBox="0 0 100 100" class="seal">
 				<clipPath id="seal-content">
@@ -50,7 +48,7 @@
 				</clipPath>
 				<g id="seal-art">
 					<rect width="100" height="100" rx="6" fill="currentColor" />
-					<g clip-path="url(#seal-content)" fill="none" stroke="var(--seal-ink, #fff)" stroke-width="7.96">
+					<g clip-path="url(#seal-content)" fill="none" stroke="var(--bg)" stroke-width="7.96">
 						<path
 							d="M41.64,25.32L25.32,25.32L25.32,37.66L50,37.66L50,12.98L12.98,12.98L12.98,50L50,50L50,87.02L12.98,87.02L12.98,62.34L37.66,62.34L37.66,74.68L21.34,74.68"
 						/>
@@ -65,15 +63,13 @@
 		</div>
 
 		<main class="text">
-			<h1 class="fade">Samuel Eiche</h1>
-			<div class="stack">
-				<p class="project fade">
-					<a href="https://bell.facingmind.com/?referrer=samueleiche.com">Sati Bell</a>
-					<span class="description">A web app that encourages regular mindful breaks</span>
-				</p>
-				<p class="project is-soon fade">Blog <span class="description">Coming soon</span></p>
-				<p class="fade"><a href="mailto:samuel@samueleiche.com">samuel@samueleiche.com</a></p>
-			</div>
+			<h1>Samuel Eiche</h1>
+			<p class="project">
+				<a href="https://bell.facingmind.com/?referrer=samueleiche.com">Sati Bell</a>
+				<span class="description">A web app that encourages regular mindful breaks</span>
+			</p>
+			<p class="project is-soon">Blog <span class="description">Coming soon</span></p>
+			<p><a href="mailto:samuel@samueleiche.com">samuel@samueleiche.com</a></p>
 		</main>
 
 		<script type="module" src="/src/main.ts"></script>
