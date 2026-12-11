@@ -65,7 +65,7 @@ a[href^='http']::after {
 }
 
 body {
-	min-height: 540px;
+	min-height: 590px;
 	height: 100%;
 	margin: 0;
 	font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -96,9 +96,10 @@ body {
 .art::after {
 	content: '';
 	position: absolute;
-	top: calc(50% - 0.5px);
+	inset-block: 0;
 	width: 100vw;
 	height: 1px;
+	margin-block: auto;
 	background: var(--fg);
 }
 
@@ -153,10 +154,14 @@ body {
 	left: 14%;
 	display: grid;
 	align-content: start;
-	gap: 1.2em;
+	gap: 1em;
 	min-height: 34%;
 	padding: 0 16px;
 	animation: fade 1200ms 1300ms ease both;
+}
+
+.intro {
+	margin-bottom: 0.6em;
 }
 
 .bold-text {
