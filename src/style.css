@@ -32,8 +32,6 @@ h1 {
 
 a {
 	text-decoration: none;
-	text-decoration-color: var(--dim);
-	text-underline-offset: 0.2em;
 	color: currentColor;
 }
 a:hover,
@@ -67,7 +65,6 @@ a[href^='http']::after {
 }
 
 body {
-	position: relative;
 	min-height: 540px;
 	height: 100%;
 	margin: 0;
