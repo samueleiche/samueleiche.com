@@ -34,7 +34,7 @@ a:focus-visible {
 }
 
 /* The seal has the same gap to its reflection and to the two ends of the line. */
-.moon {
+.logo {
 	position: absolute;
 	top: 14%;
 	left: 64%;
@@ -42,9 +42,9 @@ a:focus-visible {
 	gap: var(--gap);
 }
 
-/* The line is at the height of the water line and stops on each side of the seal. */
-.moon::before,
-.moon::after {
+/* The water line stops on each side of the seal. */
+.logo::before,
+.logo::after {
 	content: '';
 	position: absolute;
 	top: calc(50% - 0.5px);
@@ -53,16 +53,16 @@ a:focus-visible {
 	background: var(--fg);
 }
 
-.moon::before {
+.logo::before {
 	right: calc(100% + var(--gap));
 }
 
-.moon::after {
+.logo::after {
 	left: calc(100% + var(--gap));
 }
 
 .seal,
-.reflection {
+.seal-reflection {
 	width: 96px;
 	height: 96px;
 }
@@ -72,13 +72,13 @@ a:focus-visible {
 	user-select: none;
 }
 
-/* The strokes stay hidden until the script starts to draw them, so the finished seal does not flash first. */
+/* The strokes stay hidden until the script starts to draw them. */
 .has-script .seal:not(.is-animated) path {
 	visibility: hidden;
 }
 
 /* The mask cuts the reflection into bands. The bands become thinner and paler away from the water line. */
-.reflection {
+.seal-reflection {
 	opacity: 0.4;
 	transform: scaleY(-1);
 	mask-image:
@@ -97,7 +97,7 @@ a:focus-visible {
 	mask-composite: intersect;
 }
 
-.text {
+.content {
 	position: absolute;
 	top: 58%;
 	left: 14%;
@@ -128,18 +128,18 @@ a:focus-visible {
 }
 
 @media (max-width: 700px) {
-	.moon {
+	.logo {
 		top: 12%;
 		left: 58%;
 	}
 
-	.text {
+	.content {
 		left: 10%;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.text {
+	.content {
 		animation: none;
 	}
 }

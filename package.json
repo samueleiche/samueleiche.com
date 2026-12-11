@@ -23,8 +23,5 @@
         "vite": "^8.4.1",
         "vite-plugin-ejs": "^2.0.0",
         "wrangler": "^4.171.0"
-    },
-    "dependencies": {
-        "animejs": "^4.5.0"
     }
 }
