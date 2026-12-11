@@ -23,7 +23,7 @@ h4 {
 	text-wrap: balance;
 }
 h1 {
-	margin-bottom: 0.4em;
+	margin-bottom: 0.2em;
 	font-family: 'Literata', Georgia, serif;
 	font-size: 30px;
 	font-weight: 400;
@@ -202,6 +202,12 @@ body {
 
 	.content {
 		left: 0;
+	}
+}
+
+@media (max-width: 350px) {
+	body {
+		min-height: 680px;
 	}
 }
 
