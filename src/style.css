@@ -24,8 +24,10 @@ h4 {
 }
 h1 {
 	margin-bottom: 0.4em;
-	font: inherit;
-	letter-spacing: -0.04em;
+	font-family: 'Literata', Georgia, serif;
+	font-size: 30px;
+	font-weight: 400;
+	line-height: 1.2;
 }
 
 a {
@@ -56,11 +58,11 @@ a:focus-visible {
 
 body {
 	position: relative;
-	min-height: 520px;
+	min-height: 540px;
 	height: 100%;
 	margin: 0;
-	font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-	font-size: 14px;
+	font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	font-size: 16px;
 	line-height: 1.5;
 	background: var(--bg);
 	color: var(--fg);
@@ -171,7 +173,7 @@ body {
 @media (max-height: 634px) {
 	.content {
 		top: auto;
-		bottom: 10%;
+		bottom: 8%;
 	}
 }
 
