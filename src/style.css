@@ -1,27 +1,223 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	height: 100%;
+	overflow-y: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+	margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+	text-wrap: balance;
+}
+h1 {
+	margin-bottom: 0.2em;
+	font-family: 'Literata', Georgia, serif;
+	font-size: 30px;
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+a {
+	text-decoration: none;
+	color: currentColor;
+}
+a:hover,
+a:focus-visible {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+	outline: none;
+}
+
+a[href^='http']::after {
+	content: '';
+	display: inline-block;
+	width: 0.94em;
+	height: 0.94em;
+	vertical-align: -0.09em;
+	margin-left: 0.3em;
+	background: var(--dim);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='0.96' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 2.5H2.7a1.2 1.2 0 0 0-1.2 1.2v5.6a1.2 1.2 0 0 0 1.2 1.2h5.6a1.2 1.2 0 0 0 1.2-1.2V7.6M6.1 5.9l4-4M7.2 1.9h2.9v2.9'/%3E%3C/svg%3E")
+		center / contain no-repeat;
+}
+
 :root {
-	--text-color: #1a202c;
+	color-scheme: light;
+
+	--bg: #ffffff;
+	--fg: #000000;
+	--dim: #9a9a9a;
+
+	--gap: 19px;
 }
 
 body {
-	padding: 0 3vh;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
+	min-height: 590px;
+	height: 100%;
+	margin: 0;
+	font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	font-size: 16px;
+	line-height: 1.5;
+	background: var(--bg);
+	color: var(--fg);
+	overflow: hidden;
 }
 
-.logo {
-	display: block;
-	margin-top: 21px;
-	width: 100%;
+.page {
+	position: relative;
+	max-width: 1200px;
+	height: 100%;
+	margin: 0 auto;
+}
+
+.art {
+	position: absolute;
+	top: 14%;
+	left: 64%;
+	display: grid;
+	gap: var(--gap);
+}
+
+/* The water line stops on each side of the seal. */
+.art::before,
+.art::after {
+	content: '';
+	position: absolute;
+	inset-block: 0;
+	width: 100vw;
+	height: 1px;
+	margin-block: auto;
+	background: var(--fg);
+}
+
+.art::before {
+	right: calc(100% + var(--gap));
+}
+
+.art::after {
+	left: calc(100% + var(--gap));
+}
+
+.seal,
+.seal-reflection {
+	width: 96px;
+	height: 96px;
+}
+
+.seal {
 	cursor: pointer;
-	transform: translateZ(0);
 	user-select: none;
+	-webkit-tap-highlight-color: rgba(255, 255, 255, 0.25);
 }
 
-h1 {
-	font-size: 12px;
-	margin: 0.4em 0;
+/* The strokes stay hidden until the script starts to draw them. */
+.has-script .seal:not(.is-animated) path {
+	visibility: hidden;
+}
+
+/* The mask cuts the reflection into bands. The bands become thinner and paler away from the water line. */
+.seal-reflection {
+	opacity: 0.4;
+	transform: scaleY(-1);
+	mask-image:
+		linear-gradient(
+			to top,
+			#000 0 27%,
+			transparent 27% 31%,
+			#000 31% 50%,
+			transparent 50% 56%,
+			#000 56% 69%,
+			transparent 69% 79%,
+			#000 79% 87%,
+			transparent 87%
+		),
+		linear-gradient(to top, #000, transparent 105%);
+	mask-composite: intersect;
+}
+
+.content {
+	position: absolute;
+	bottom: 8%;
+	left: 14%;
+	display: grid;
+	align-content: start;
+	gap: 1em;
+	min-height: 34%;
+	padding: 0 16px;
+	animation: fade 1200ms 1300ms ease both;
+}
+
+.intro {
+	margin-bottom: 0.6em;
+}
+
+.bold-text {
 	font-weight: 700;
-	text-align: right;
-	color: var(--text-color);
+}
+
+.dim-text {
+	color: var(--dim);
+}
+
+.dot-separated span {
+	white-space: nowrap;
+}
+.dot-separated span:not(:last-child)::after {
+	content: '\00A0\00A0·\00A0';
+}
+
+.at-sign {
+	display: inline-block;
+	width: 0.966em;
+	height: 1em;
+	vertical-align: -0.2em;
+	background: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -1638 1978 2048'%3E%3Cpath d='M1044 395Q821 395 649 334Q477 273 360 156Q242 38 182-133Q122-305 122-525Q122-738 183-907Q244-1076 361-1194Q477-1313 644-1375Q811-1438 1023-1438Q1229-1438 1385-1371Q1540-1305 1645-1191Q1750-1078 1803-935Q1856-792 1856-640Q1856-533 1845-425Q1834-318 1800-228Q1765-139 1697-84Q1628-30 1512-30Q1460-30 1399-46Q1338-62 1292-99Q1245-136 1236-198L1228-198Q1202-134 1135-85Q1068-37 955-37Q822-37 733-103Q643-169 598-281Q552-394 552-535Q552-669 606-775Q659-881 753-942Q846-1004 965-1004Q1061-1004 1126-969Q1190-934 1217-896L1227-896L1227-980L1385-980L1385-321Q1385-261 1419-216Q1452-171 1516-171Q1589-171 1628-221Q1667-271 1682-375Q1697-479 1697-642Q1697-766 1656-882Q1614-999 1530-1092Q1446-1185 1318-1239Q1190-1294 1017-1294Q845-1294 710-1241Q575-1189 481-1089Q387-989 338-845Q289-702 289-520Q289-336 338-192Q387-49 484 50Q581 148 723 199Q865 250 1051 250Q1131 250 1208 235Q1284 220 1344 202Q1404 183 1433 173L1476 313Q1430 332 1358 351Q1285 370 1203 383Q1120 395 1044 395M962-190Q1059-190 1119-229Q1178-268 1206-346Q1233-425 1233-543Q1233-663 1203-730Q1173-798 1114-825Q1054-853 967-853Q885-853 827-810Q769-768 738-697Q707-627 707-543Q707-451 732-370Q757-289 813-239Q869-190 962-190'/%3E%3C/svg%3E")
+		center / 100% 100% no-repeat;
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (max-width: 700px) {
+	body {
+		min-height: 630px;
+	}
+
+	.art {
+		top: 12%;
+		left: 58%;
+	}
+
+	.content {
+		left: 0;
+	}
+}
+
+@media (max-width: 350px) {
+	body {
+		min-height: 680px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.content {
+		animation: none;
+	}
 }
