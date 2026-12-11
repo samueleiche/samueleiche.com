@@ -1,4 +1,3 @@
-import './reset.css'
 import './style.css'
 import { animateSeal } from './animatedSeal'
 

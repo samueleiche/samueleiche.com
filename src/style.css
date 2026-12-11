@@ -1,3 +1,35 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	height: 100%;
+	overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+	margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	text-wrap: balance;
+}
+
+a {
+	text-decoration: none;
+	color: currentColor;
+}
+
 :root {
 	color-scheme: light;
 
@@ -9,8 +41,10 @@
 }
 
 body {
+	margin: 0;
 	font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 	font-size: 14px;
+	line-height: 1.5;
 	background: var(--bg);
 	color: var(--fg);
 }
@@ -19,10 +53,6 @@ h1 {
 	margin-bottom: 0.4em;
 	font: inherit;
 	letter-spacing: -0.04em;
-}
-
-a {
-	text-decoration: none;
 }
 
 a:hover,
