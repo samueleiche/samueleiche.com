@@ -20,7 +20,7 @@
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.75.0",
         "vite": "^8.4.1",
-        "wrangler": "^4.171.0"
+        "wrangler": "^4.171.1"
     },
     "dependencies": {
         "@fontsource/inter": "^5.3.1",
