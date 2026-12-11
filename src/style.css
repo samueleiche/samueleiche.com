@@ -4,10 +4,9 @@
 	box-sizing: border-box;
 }
 
-html,
-body {
+html {
 	height: 100%;
-	overflow: hidden;
+	overflow-y: auto;
 }
 
 h1,
@@ -17,17 +16,28 @@ h4,
 p {
 	margin: 0;
 }
-
 h1,
 h2,
 h3,
 h4 {
 	text-wrap: balance;
 }
+h1 {
+	margin-bottom: 0.4em;
+	font: inherit;
+	letter-spacing: -0.04em;
+}
 
 a {
 	text-decoration: none;
 	color: currentColor;
+}
+a:hover,
+a:focus-visible {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+	outline: none;
 }
 
 :root {
@@ -38,44 +48,37 @@ a {
 	--dim: #9a9a9a;
 
 	--gap: 19px;
+
+	/* The art and the text keep to a centered column of this width. */
+	--page: min(100%, 1200px);
+	--page-left: calc((100% - var(--page)) / 2);
 }
 
 body {
 	position: relative;
+	min-height: 520px;
+	height: 100%;
 	margin: 0;
 	font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 	font-size: 14px;
 	line-height: 1.5;
 	background: var(--bg);
 	color: var(--fg);
-}
-
-h1 {
-	margin-bottom: 0.4em;
-	font: inherit;
-	letter-spacing: -0.04em;
-}
-
-a:hover,
-a:focus-visible {
-	text-decoration: underline;
-	text-decoration-thickness: 2px;
-	text-underline-offset: 4px;
-	outline: none;
+	overflow: hidden;
 }
 
 /* The seal has the same gap to its reflection and to the two ends of the line. */
-.logo {
+.art {
 	position: absolute;
 	top: 14%;
-	left: 64%;
+	left: calc(var(--page-left) + 0.64 * var(--page));
 	display: grid;
 	gap: var(--gap);
 }
 
 /* The water line stops on each side of the seal. */
-.logo::before,
-.logo::after {
+.art::before,
+.art::after {
 	content: '';
 	position: absolute;
 	top: calc(50% - 0.5px);
@@ -84,11 +87,11 @@ a:focus-visible {
 	background: var(--fg);
 }
 
-.logo::before {
+.art::before {
 	right: calc(100% + var(--gap));
 }
 
-.logo::after {
+.art::after {
 	left: calc(100% + var(--gap));
 }
 
@@ -101,6 +104,7 @@ a:focus-visible {
 .seal {
 	cursor: pointer;
 	user-select: none;
+	-webkit-tap-highlight-color: rgba(255, 255, 255, 0.25);
 }
 
 /* The strokes stay hidden until the script starts to draw them. */
@@ -131,24 +135,18 @@ a:focus-visible {
 .content {
 	position: absolute;
 	top: 58%;
-	left: 14%;
+	left: calc(var(--page-left) + 0.14 * var(--page));
 	display: grid;
 	gap: 1.2em;
 	max-width: 30ch;
 	animation: fade 1200ms 1300ms ease both;
 }
 
-.project {
+.bold-text {
 	font-weight: 700;
 }
 
-.is-soon {
-	color: var(--dim);
-}
-
-.description {
-	display: block;
-	font-weight: 400;
+.dim-text {
 	color: var(--dim);
 }
 
@@ -159,13 +157,21 @@ a:focus-visible {
 }
 
 @media (max-width: 700px) {
-	.logo {
+	.art {
 		top: 12%;
 		left: 58%;
 	}
 
 	.content {
 		left: 10%;
+	}
+}
+
+/* Below this height, the top position leaves less than 10% under the text. */
+@media (max-height: 634px) {
+	.content {
+		top: auto;
+		bottom: 10%;
 	}
 }
 
