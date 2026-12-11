@@ -32,6 +32,8 @@ h1 {
 
 a {
 	text-decoration: none;
+	text-decoration-color: var(--dim);
+	text-underline-offset: 0.2em;
 	color: currentColor;
 }
 a:hover,
@@ -42,6 +44,18 @@ a:focus-visible {
 	outline: none;
 }
 
+a[href^='http']::after {
+	content: '';
+	display: inline-block;
+	width: 0.94em;
+	height: 0.94em;
+	vertical-align: -0.09em;
+	margin-left: 0.3em;
+	background: var(--dim);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='0.96' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 2.5H2.7a1.2 1.2 0 0 0-1.2 1.2v5.6a1.2 1.2 0 0 0 1.2 1.2h5.6a1.2 1.2 0 0 0 1.2-1.2V7.6M6.1 5.9l4-4M7.2 1.9h2.9v2.9'/%3E%3C/svg%3E")
+		center / contain no-repeat;
+}
+
 :root {
 	color-scheme: light;
 
@@ -50,10 +64,6 @@ a:focus-visible {
 	--dim: #9a9a9a;
 
 	--gap: 19px;
-
-	/* The art and the text keep to a centered column of this width. */
-	--page: min(100%, 1200px);
-	--page-left: calc((100% - var(--page)) / 2);
 }
 
 body {
@@ -69,11 +79,17 @@ body {
 	overflow: hidden;
 }
 
-/* The seal has the same gap to its reflection and to the two ends of the line. */
+.page {
+	position: relative;
+	max-width: 1200px;
+	height: 100%;
+	margin: 0 auto;
+}
+
 .art {
 	position: absolute;
 	top: 14%;
-	left: calc(var(--page-left) + 0.64 * var(--page));
+	left: 64%;
 	display: grid;
 	gap: var(--gap);
 }
@@ -136,11 +152,13 @@ body {
 
 .content {
 	position: absolute;
-	top: 58%;
-	left: calc(var(--page-left) + 0.14 * var(--page));
+	bottom: 8%;
+	left: 14%;
 	display: grid;
+	align-content: start;
 	gap: 1.2em;
-	max-width: 30ch;
+	min-height: 34%;
+	padding: 0 16px;
 	animation: fade 1200ms 1300ms ease both;
 }
 
@@ -152,6 +170,23 @@ body {
 	color: var(--dim);
 }
 
+.dot-separated span {
+	white-space: nowrap;
+}
+.dot-separated span:not(:last-child)::after {
+	content: '\00A0\00A0·\00A0';
+}
+
+.at-sign {
+	display: inline-block;
+	width: 0.966em;
+	height: 1em;
+	vertical-align: -0.2em;
+	background: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -1638 1978 2048'%3E%3Cpath d='M1044 395Q821 395 649 334Q477 273 360 156Q242 38 182-133Q122-305 122-525Q122-738 183-907Q244-1076 361-1194Q477-1313 644-1375Q811-1438 1023-1438Q1229-1438 1385-1371Q1540-1305 1645-1191Q1750-1078 1803-935Q1856-792 1856-640Q1856-533 1845-425Q1834-318 1800-228Q1765-139 1697-84Q1628-30 1512-30Q1460-30 1399-46Q1338-62 1292-99Q1245-136 1236-198L1228-198Q1202-134 1135-85Q1068-37 955-37Q822-37 733-103Q643-169 598-281Q552-394 552-535Q552-669 606-775Q659-881 753-942Q846-1004 965-1004Q1061-1004 1126-969Q1190-934 1217-896L1227-896L1227-980L1385-980L1385-321Q1385-261 1419-216Q1452-171 1516-171Q1589-171 1628-221Q1667-271 1682-375Q1697-479 1697-642Q1697-766 1656-882Q1614-999 1530-1092Q1446-1185 1318-1239Q1190-1294 1017-1294Q845-1294 710-1241Q575-1189 481-1089Q387-989 338-845Q289-702 289-520Q289-336 338-192Q387-49 484 50Q581 148 723 199Q865 250 1051 250Q1131 250 1208 235Q1284 220 1344 202Q1404 183 1433 173L1476 313Q1430 332 1358 351Q1285 370 1203 383Q1120 395 1044 395M962-190Q1059-190 1119-229Q1178-268 1206-346Q1233-425 1233-543Q1233-663 1203-730Q1173-798 1114-825Q1054-853 967-853Q885-853 827-810Q769-768 738-697Q707-627 707-543Q707-451 732-370Q757-289 813-239Q869-190 962-190'/%3E%3C/svg%3E")
+		center / 100% 100% no-repeat;
+}
+
 @keyframes fade {
 	from {
 		opacity: 0;
@@ -159,21 +194,17 @@ body {
 }
 
 @media (max-width: 700px) {
+	body {
+		min-height: 630px;
+	}
+
 	.art {
 		top: 12%;
 		left: 58%;
 	}
 
 	.content {
-		left: 10%;
-	}
-}
-
-/* Below this height, the top position leaves less than 10% under the text. */
-@media (max-height: 634px) {
-	.content {
-		top: auto;
-		bottom: 8%;
+		left: 0;
 	}
 }
 

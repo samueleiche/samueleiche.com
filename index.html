@@ -28,39 +28,45 @@
 	</head>
 
 	<body>
-		<div class="art">
-			<svg viewBox="0 0 100 100" class="seal">
-				<clipPath id="seal-content">
-					<rect x="9" y="9" width="82" height="82" rx="3" />
-				</clipPath>
-				<g id="seal-art">
-					<rect width="100" height="100" rx="6" fill="currentColor" />
-					<g clip-path="url(#seal-content)" fill="none" stroke="var(--bg)" stroke-width="7.96">
-						<path
-							d="M41.64,25.32L25.32,25.32L25.32,37.66L50,37.66L50,12.98L12.98,12.98L12.98,50L50,50L50,87.02L12.98,87.02L12.98,62.34L37.66,62.34L37.66,74.68L21.34,74.68"
-						/>
-						<path d="M72.49,37.66L62.34,37.66L62.34,12.98L87.02,12.98L87.02,37.66L76.87,37.66" />
-						<path d="M62.34,25.32L87.02,25.32" />
-						<path d="M62.34,91L62.34,50L87.02,50L87.02,91" />
-						<path d="M74.68,50L74.68,91" />
+		<div class="page">
+			<div class="art">
+				<svg viewBox="0 0 100 100" class="seal">
+					<clipPath id="seal-content">
+						<rect x="9" y="9" width="82" height="82" rx="3" />
+					</clipPath>
+					<g id="seal-art">
+						<rect width="100" height="100" rx="6" fill="currentColor" />
+						<g clip-path="url(#seal-content)" fill="none" stroke="var(--bg)" stroke-width="7.96">
+							<path
+								d="M41.64,25.32L25.32,25.32L25.32,37.66L50,37.66L50,12.98L12.98,12.98L12.98,50L50,50L50,87.02L12.98,87.02L12.98,62.34L37.66,62.34L37.66,74.68L21.34,74.68"
+							/>
+							<path d="M72.49,37.66L62.34,37.66L62.34,12.98L87.02,12.98L87.02,37.66L76.87,37.66" />
+							<path d="M62.34,25.32L87.02,25.32" />
+							<path d="M62.34,91L62.34,50L87.02,50L87.02,91" />
+							<path d="M74.68,50L74.68,91" />
+						</g>
 					</g>
-				</g>
-			</svg>
-			<svg viewBox="0 0 100 100" class="seal-reflection"><use href="#seal-art" /></svg>
-		</div>
+				</svg>
+				<svg viewBox="0 0 100 100" class="seal-reflection"><use href="#seal-art" /></svg>
+			</div>
 
-		<main class="content">
-			<h1>Samuel Eiche</h1>
-			<div>
-				<p class="bold-text"><a href="https://bell.facingmind.com/?referrer=samueleiche.com">Sati Bell</a></p>
-				<p class="dim-text">A web app that encourages regular mindful breaks</p>
-			</div>
-			<div class="dim-text">
-				<p class="bold-text">Blog</p>
-				<p>Coming soon</p>
-			</div>
-			<p><a href="mailto:samuel@samueleiche.com">samuel@samueleiche.com</a></p>
-		</main>
+			<main class="content">
+				<h1>Samuel Eiche</h1>
+				<div>
+					<p class="bold-text">
+						<a href="https://bell.facingmind.com/?referrer=samueleiche.com">Sati Bell</a>
+					</p>
+					<p class="dim-text dot-separated">
+						<span>awareness reminder</span> <span>my daily companion</span> <span>habit building</span>
+					</p>
+				</div>
+				<div class="dim-text">
+					<p class="bold-text">Blog</p>
+					<p>Coming soon</p>
+				</div>
+				<p>samuel<span class="at-sign"></span>samueleiche.com</p>
+			</main>
+		</div>
 
 		<script type="module" src="/src/main.ts"></script>
 	</body>
