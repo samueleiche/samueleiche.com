@@ -210,9 +210,3 @@ body {
 		margin-left: 0;
 	}
 }
-
-@media (prefers-reduced-motion: reduce) {
-	.content {
-		animation: none;
-	}
-}
