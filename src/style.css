@@ -53,7 +53,7 @@ a[href^='http']::after {
 	color-scheme: light;
 
 	--bg: #ffffff;
-	--fg: #000000;
+	--fg: #333333;
 	--dim: #767676;
 
 	--gap: 19px;
