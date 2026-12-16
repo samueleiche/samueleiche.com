@@ -1,25 +1,19 @@
-import { defineConfig } from 'eslint/config'
+import { defineConfig, globalIgnores } from 'eslint/config'
 import eslint from '@eslint/js'
 import tseslint from 'typescript-eslint'
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
-import globals from 'globals'
 
 export default defineConfig([
-	{
-		languageOptions: { globals: { ...globals.node, ...globals.browser } },
-	},
+	globalIgnores(['dist']),
 	eslint.configs.recommended,
-	...tseslint.configs.recommended,
+	tseslint.configs.recommended,
+	eslintPluginPrettierRecommended,
 	{
 		rules: {
-			'@typescript-eslint/no-non-null-assertion': 'off',
+			eqeqeq: 'error',
+			'@typescript-eslint/method-signature-style': ['error', 'property'],
+			'@typescript-eslint/no-non-null-assertion': 'error',
 			'@typescript-eslint/no-explicit-any': 'off',
-			indent: ['error', 'tab'],
-			'prettier/prettier': ['error', { endOfLine: 'auto' }],
 		},
 	},
-	{
-		ignores: ['dist'],
-	},
-	eslintPluginPrettierRecommended,
 ])
