@@ -131,7 +131,7 @@ body {
 .content {
 	display: flex;
 	flex-direction: column;
-	gap: 1.5em;
+	gap: 1.2em;
 	max-width: 480px;
 	margin: 0 auto 4vh;
 	padding: 0 16px;
@@ -140,11 +140,12 @@ body {
 }
 
 .intro {
+	margin-top: 1em;
 	margin-bottom: 0.6em;
 }
 
 footer {
-	margin-top: 0.875em;
+	margin-top: 1.3em;
 }
 
 .line-decorated {
