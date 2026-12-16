@@ -18,11 +18,30 @@ h4 {
 	text-wrap: balance;
 }
 h1 {
-	margin-bottom: 0.2em;
+	margin-right: 26px;
+	margin-bottom: 0.3em;
 	font-family: 'Literata', Georgia, serif;
 	font-size: 30px;
 	font-weight: 400;
 	line-height: 1.2;
+}
+h2 {
+	font-size: 18px;
+}
+
+/* The subset contains only the sign in the heading: U+0F04. */
+@font-face {
+	font-family: 'Noto Serif Tibetan';
+	src: url('./fonts/noto-serif-tibetan-subset.woff2') format('woff2');
+	font-display: swap;
+}
+
+.yig-mgo {
+	position: relative;
+	top: 0.082em;
+	font-family: 'Noto Serif Tibetan', serif;
+	font-size: 0.94em;
+	line-height: 0;
 }
 
 a {
@@ -32,21 +51,9 @@ a {
 a:hover,
 a:focus-visible {
 	text-decoration: underline;
-	text-decoration-thickness: 2px;
-	text-underline-offset: 4px;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.35em;
 	outline: none;
-}
-
-a[href^='http']::after {
-	content: '';
-	display: inline-block;
-	width: 0.94em;
-	height: 0.94em;
-	vertical-align: -0.09em;
-	margin-left: 0.3em;
-	background: var(--dim);
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='0.96' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.4 2.5H2.7a1.2 1.2 0 0 0-1.2 1.2v5.6a1.2 1.2 0 0 0 1.2 1.2h5.6a1.2 1.2 0 0 0 1.2-1.2V7.6M6.1 5.9l4-4M7.2 1.9h2.9v2.9'/%3E%3C/svg%3E")
-		center / contain no-repeat;
 }
 
 :root {
@@ -55,6 +62,7 @@ a[href^='http']::after {
 	--bg: #ffffff;
 	--fg: #333333;
 	--dim: #767676;
+	--line: #b0b0b0;
 
 	--gap: 19px;
 	--seal-size: 96px;
@@ -74,46 +82,11 @@ body {
 	color: var(--fg);
 }
 
-.page {
-	display: flex;
-	flex-direction: column;
-	max-width: 1200px;
-	min-height: 100vh;
-	min-height: 100svh;
-	margin: 0 auto;
-}
-
-/* The art takes the space the content leaves. Its bottom padding keeps a gap between the reflection and the content. */
 .art {
-	flex-grow: 1;
-	padding: 14vh 0 calc(2 * var(--gap)) 64%;
-}
-
-.art-group {
-	position: relative;
-	width: fit-content;
 	display: grid;
+	justify-content: center;
 	gap: var(--gap);
-}
-
-/* The water line stops on each side of the seal. */
-.art-group::before,
-.art-group::after {
-	content: '';
-	position: absolute;
-	inset-block: 0;
-	width: 100vw;
-	height: 1px;
-	margin-block: auto;
-	background: var(--fg);
-}
-
-.art-group::before {
-	right: calc(100% + var(--gap));
-}
-
-.art-group::after {
-	left: calc(100% + var(--gap));
+	padding: 14vh 0 var(--gap);
 }
 
 .seal,
@@ -134,7 +107,7 @@ body {
 	}
 }
 
-/* The mask cuts the reflection into bands. The bands become thinner and paler away from the water line. */
+/* The mask cuts the reflection into bands. The bands become thinner and paler away from the seal. */
 .seal-reflection {
 	opacity: 0.4;
 	transform: scaleY(-1);
@@ -155,13 +128,13 @@ body {
 }
 
 .content {
-	display: grid;
-	align-content: start;
-	gap: 1em;
-	min-height: 34vh;
+	display: flex;
+	flex-direction: column;
+	gap: 1.5em;
 	max-width: 480px;
-	margin: 0 0 8vh 14%;
+	margin: 0 auto 4vh;
 	padding: 0 16px;
+	text-align: center;
 	animation: fade 1200ms 1300ms ease both;
 }
 
@@ -169,19 +142,32 @@ body {
 	margin-bottom: 0.6em;
 }
 
-.bold-text {
-	font-weight: 700;
+footer {
+	margin-top: 0.875em;
+}
+
+.line-decorated {
+	white-space: nowrap;
+}
+.line-decorated::before,
+.line-decorated::after {
+	content: '';
+	display: inline-block;
+	width: 10%;
+	height: 1px;
+	vertical-align: middle;
+}
+.line-decorated::before {
+	margin-right: 16px;
+	background: linear-gradient(to left, var(--line), transparent);
+}
+.line-decorated::after {
+	margin-left: 16px;
+	background: linear-gradient(to right, var(--line), transparent);
 }
 
 .dim-text {
 	color: var(--dim);
-}
-
-.dot-separated span {
-	white-space: nowrap;
-}
-.dot-separated span:not(:last-child)::after {
-	content: '\00A0\00A0·\00A0';
 }
 
 .at-sign {
@@ -197,16 +183,5 @@ body {
 @keyframes fade {
 	from {
 		opacity: 0;
-	}
-}
-
-@media (max-width: 700px) {
-	.art {
-		padding-top: 12vh;
-		padding-left: 58%;
-	}
-
-	.content {
-		margin-left: 0;
 	}
 }
