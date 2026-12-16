@@ -46,7 +46,6 @@ export function animateSeal(seal: SVGSVGElement) {
 		stroke.setAttribute('stroke-dasharray', '1')
 	})
 	render()
-	seal.classList.add('is-animated')
 	start()
 
 	seal.addEventListener('click', () => {
